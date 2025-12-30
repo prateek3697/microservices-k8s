@@ -1,8 +1,16 @@
-FROM python:alpine3.7
-COPY . /app
+FROM python:3.11-alpine
+
 WORKDIR /app
+COPY requirements.txt .
+
+# Upgrade pip so pyproject.toml packages install cleanly
+RUN pip install --upgrade pip setuptools wheel
+
 RUN pip install -r requirements.txt
-ENV PORT 5000
+
+COPY . .
+
+ENV PORT=5000
 EXPOSE 5000
-ENTRYPOINT [ "python" ]
-CMD [ "app.py" ]
+
+CMD ["python", "app.py"]
